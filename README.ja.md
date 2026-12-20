@@ -1,5 +1,9 @@
 # quillgate
 
+[![npm](https://img.shields.io/npm/v/quillgate)](https://www.npmjs.com/package/quillgate)
+[![CI](https://github.com/kaz29/quillgate/actions/workflows/ci.yml/badge.svg)](https://github.com/kaz29/quillgate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/quillgate)](LICENSE)
+
 *読み方は「クイルゲート」です。編集者のための羽ペン（quill）と、リポジトリの前に立つ門（gate）から名付けました。*
 
 **GitHub アカウントを持たない編集者が、Git ベースのサイトに書き込めるようにします。**
