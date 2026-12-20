@@ -28,7 +28,7 @@ sequenceDiagram
 
 | 部分 | 場所 | 役割 |
 |---|---|---|
-| Sveltia CMS | `.quillgate/admin/` (ビルド結果) | 編集 UI のすべて。quillgate のリリースでバージョンを固定し、CDN ではなく Static Web App から配信します。 |
+| Sveltia CMS | `.quillgate/admin/` (ビルド結果) | 編集 UI のすべて。本体は quillgate のリリースでバージョンを固定し、Static Web App から配信します。一部の機能は、動作中に公開 CDN から追加のコードを読み込みます ([security.md](security.md#外部から読み込むもの))。 |
 | `index.html` | `.quillgate/admin/` | `config.yml` を読み込み、Sveltia の GitHub バックエンドの接続先を同じオリジンの API に向けます (`api_root`、`graphql_api_root`、`auth_endpoint`)。 |
 | `staticwebapp.config.json` | `.quillgate/admin/` | サインインプロバイダー、全ルートでのロール、401 時のリダイレクト。`quillgate.json` から生成します。 |
 | API | `.quillgate/api/` | `auth` (サインインのハンドシェイク)、`github` (ポリシー付きのプロキシ)、`roles` (OIDC 用のロールの取得元)。1 つのバンドル済みファイルで、デプロイ時に `npm install` は不要です。 |

@@ -28,7 +28,7 @@ sequenceDiagram
 
 | Part | Where it lives | What it does |
 |---|---|---|
-| Sveltia CMS | `.quillgate/admin/` (built) | The whole editing UI. Pinned by the quillgate release and served from the Static Web App, not a CDN. |
+| Sveltia CMS | `.quillgate/admin/` (built) | The whole editing UI. Its main bundle is pinned by the quillgate release and served from the Static Web App. Some features load more code from public CDNs at runtime ([security.md](security.md#third-party-resources)). |
 | `index.html` | `.quillgate/admin/` | Loads `config.yml` and points Sveltia's GitHub backend at the API on the same origin (`api_root`, `graphql_api_root`, `auth_endpoint`). |
 | `staticwebapp.config.json` | `.quillgate/admin/` | Sign-in provider, role on every route, 401 redirect. Generated from `quillgate.json`. |
 | API | `.quillgate/api/` | `auth` (sign-in handshake), `github` (proxy with policy), `roles` (role source for OIDC). One bundled file; no `npm install` on deploy. |
