@@ -47,6 +47,22 @@ Denied, among others: writing the default branch or any other branch, the conten
 
 Merging is allowed for editors: that is what "publish" means in the CMS. To require a human review before publishing, keep the ruleset's required approvals above 0 and do not add the App to the bypass list. Editors can then prepare pull requests, and someone with GitHub access approves and merges them.
 
+## Third-party resources
+
+The main Sveltia CMS bundle comes from your Static Web App, but Sveltia loads some code and assets from public CDNs while it runs. Editors' browsers fetch them directly; they never pass through the quillgate API and have no access to the GitHub token.
+
+| Host | What | When |
+|---|---|---|
+| `unpkg.com` | Libraries Sveltia loads on demand: `svgo` (optimizing uploaded SVG files), `pdfjs-dist` (PDF previews), `leaflet` and `terra-draw` (map field), `exifr` (image metadata), `turndown` (pasting HTML as Markdown), `immutable`, `@sindresorhus/transliterate` | When a feature that needs them is used |
+| `unpkg.com` | Shiki languages and themes, Sveltia's translation files and UI assets, the latest `@sveltia/cms` version (update notice) | Code highlighting, non-English UI, startup |
+| `cdn.jsdelivr.net` | Fonts (Fontsource) | Startup |
+
+What this means:
+
+- Editors' networks must allow these hosts. A Content Security Policy for the admin would have to allow them too (quillgate does not set one).
+- The versions of these libraries are chosen by Sveltia CMS, not pinned by quillgate.
+- Security alerts for packages in this list (for example `css-what`, a dependency of `svgo`) concern code that runs from the CDN in the editor's browser, on files the editor chose. The copies npm installs with quillgate are never executed.
+
 ## Known limitations
 
 - **Deleting from the media library fails** with 403 `createCommitOnBranch: cms/* only`. Outside an entry, Sveltia commits straight to the default branch, which quillgate refuses by design. Delete files through a pull request instead. Uploading directly on the Assets page is expected to fail the same way (not yet confirmed); images added inside an entry work, because they are part of that entry's pull request.
