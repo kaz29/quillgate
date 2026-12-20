@@ -1,4 +1,6 @@
-# Publishes to npm when a version tag (v1.2.3) is pushed. Needs the NPM_TOKEN secret.
+# Publishes to npm when a version tag (v1.2.3) is pushed.
+# Uses npm Trusted Publishing (OIDC): no npm token is stored in this repository.
+# On npmjs.com, quillgate must list kaz29/quillgate, workflow release.yml, as a trusted publisher.
 name: Release
 
 on:
@@ -7,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm Trusted Publishing and provenance
 
 jobs:
   publish:
@@ -20,12 +22,12 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
+      - name: Use an npm that supports Trusted Publishing (11.5.1 or later)
+        run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - name: Tag matches package version
         run: test "v$(node -p "require('./packages/quillgate/package.json').version")" = "$GITHUB_REF_NAME"
       - run: pnpm test
       - run: pnpm e2e
-      - run: npm publish --provenance --access public
+      - run: npm publish --access public
         working-directory: packages/quillgate
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
