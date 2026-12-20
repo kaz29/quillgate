@@ -1,0 +1,32 @@
+{
+  "name": "quillgate",
+  "version": "0.1.0",
+  "description": "Let editors without GitHub accounts write to your Git-based site through Sveltia CMS, hosted on Azure Static Web Apps. Every change lands as a pull request.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "quillgate": "dist/cli.js" },
+  "files": ["dist", "assets", "templates", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "keywords": ["cms", "sveltia-cms", "decap-cms", "azure-static-web-apps", "github-app", "headless-cms", "git-based-cms"],
+  "repository": { "type": "git", "url": "git+https://github.com/kaz29/quillgate.git", "directory": "packages/quillgate" },
+  "homepage": "https://github.com/kaz29/quillgate#readme",
+  "bugs": "https://github.com/kaz29/quillgate/issues",
+  "scripts": {
+    "build": "tsx scripts/bundle.ts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "e2e": "tsx scripts/e2e.ts",
+    "prepack": "pnpm build && cp ../../README.md ../../LICENSE ."
+  },
+  "dependencies": {
+    "@sveltia/cms": "5.12.0"
+  },
+  "devDependencies": {
+    "@azure/functions": "^4.17.1",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "graphql": "^16.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

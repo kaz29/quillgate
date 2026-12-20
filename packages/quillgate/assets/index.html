@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Content Manager</title>
+  </head>
+  <body>
+    <script>
+      // Load config.yml, then point the GitHub backend at the quillgate API on this origin (Sveltia deep-merges).
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script src="/sveltia-cms.js"></script>
+    <script>
+      var backend = __QUILLGATE_BACKEND__;
+      // Sign-in popup: {base_url}/{auth_endpoint}. Sveltia appends /api/v3 to a custom api_root; the API strips it.
+      backend.base_url = location.origin;
+      backend.auth_endpoint = "api/auth";
+      backend.api_root = location.origin + "/api/github";
+      backend.graphql_api_root = location.origin + "/api/github/graphql";
+      CMS.init({ config: { backend: backend } });
+    </script>
+  </body>
+</html>

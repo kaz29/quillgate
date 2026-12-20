@@ -1,0 +1,34 @@
+# Sveltia CMS configuration: https://sveltiacms.app/docs
+# quillgate fills in `backend` (repository, branch, API endpoints) from quillgate.json when it builds.
+
+# Required. Every save becomes a pull request; quillgate never lets the CMS write to __BRANCH__ directly.
+publish_mode: editorial_workflow
+
+# Shown as "View on site" links in the CMS
+# site_url: https://www.example.com
+
+# Images are committed to the repository with the post that uses them
+media_folder: __MEDIA_FOLDER__
+public_folder: __PUBLIC_FOLDER__
+media_libraries:
+  default:
+    config:
+      max_file_size: 5242880 # 5 MB; JPEG and PNG are converted first, so this applies to other formats
+      slugify_filename: true
+      transformations:
+        jpeg: { format: webp, quality: 85, width: 1600 }
+        png: { format: webp, quality: 85, width: 1600 }
+  stock_assets: false
+
+collections:
+  - name: posts
+    label: Posts
+    folder: __CONTENT_FOLDER__
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: body, label: Body, widget: markdown }

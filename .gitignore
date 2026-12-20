@@ -1,0 +1,10 @@
+node_modules
+dist
+.quillgate
+*.tgz
+local.settings.json
+.DS_Store
+
+# Copied in by prepack
+packages/quillgate/README.md
+packages/quillgate/LICENSE
