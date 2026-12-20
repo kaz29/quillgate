@@ -1,5 +1,9 @@
 # quillgate
 
+[![npm](https://img.shields.io/npm/v/quillgate)](https://www.npmjs.com/package/quillgate)
+[![CI](https://github.com/kaz29/quillgate/actions/workflows/ci.yml/badge.svg)](https://github.com/kaz29/quillgate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/quillgate)](LICENSE)
+
 *Pronounced "quill-gate" (/ˈkwɪl.ɡeɪt/): a quill pen for editors, a gate in front of your repository.*
 
 **Let editors without GitHub accounts write to your Git-based site.**
